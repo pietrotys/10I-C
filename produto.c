@@ -1,96 +1,99 @@
-/*
- * Exercicio 12 - O Produto
- * Matriz 5 produtos x 12 meses com os gastos mensais.
- * Menu: 0 sair, 1 totais mensais, 2 totais por produto, 3 inserir valores.
- * Versao "escolhe no menu, mano".
- */
 #include <stdio.h>
 #include <locale.h>
 
 int main(void)
 {
-	setlocale(LC_ALL, "");
+    setlocale(LC_ALL, "");
 
-	char *produtos_da_feira[5] = { "Batatas", "Cenouras", "Couves", "Alfaces", "Brocolos" };
-	char *meses_do_ano[12] = { "Janeiro", "Fevereiro", "Marco", "Abril", "Maio", "Junho",
-		"Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro" };
-	int gastos_da_casa[5][12];
-	int i, j, opcao_do_fi, qual_produto_fi, qual_mes_fi, qtd_comprada_fi, total_fi;
+    char *produtos[5] = { "Batatas", "Cenouras", "Couves", "Alfaces", "Brocolos" };
+    char *meses[12] = { "Janeiro", "Fevereiro", "Marco", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro" };
 
-	for (i = 0; i < 5; i++)
-	{
-		for (j = 0; j < 12; j++)
-		{
-			printf("%s em %s, quanto foi, fi? ", produtos_da_feira[i], meses_do_ano[j]);
-			scanf_s("%d", &gastos_da_casa[i][j]);
-		}
-	}
+    int gastos[5][12];
+    int i, j, opcao, produto, mes, quantidade, total;
 
-	do
-	{
-		printf("\neu ai, escolhe no menu, mano:\n");
-		printf("0 - Sair (vaza)\n");
-		printf("1 - Ver os totais de cada mes, na regua\n");
-		printf("2 - Ver os totais por produto, suave\n");
-		printf("3 - Inserir valores, fechou\n");
-		printf("manda a opcao ai, fi: ");
-		scanf_s("%d", &opcao_do_fi);
+    for (i = 0; i < 5; i++)
+    {
+        for (j = 0; j < 12; j++)
+        {
+            printf("%s em %s, qual foi o gasto? ", produtos[i], meses[j]);
+            scanf_s("%d", &gastos[i][j]);
+        }
+    }
 
-		switch (opcao_do_fi)
-		{
-			case 0:
-				break;
+    do
+    {
+        printf("\nEscolha uma opcao:\n");
+        printf("0 - Sair\n");
+        printf("1 - Ver os totais de cada mes\n");
+        printf("2 - Ver os totais por produto\n");
+        printf("3 - Inserir valores\n");
+        printf("Opcao: ");
+        scanf_s("%d", &opcao);
 
-			case 1:
-				printf("\nfechou, totais de cada mes:\n");
-				for (j = 0; j < 12; j++)
-				{
-					total_fi = 0;
-					for (i = 0; i < 5; i++)
-					{
-						total_fi = total_fi + gastos_da_casa[i][j];
-					}
-					printf("%s: %d no total, tlgd?\n", meses_do_ano[j], total_fi);
-				}
-				break;
+        switch (opcao)
+        {
+            case 0:
+                break;
 
-			case 2:
-				printf("\ntotais por produto, olha so:\n");
-				for (i = 0; i < 5; i++)
-				{
-					total_fi = 0;
-					for (j = 0; j < 12; j++)
-					{
-						total_fi = total_fi + gastos_da_casa[i][j];
-					}
-					printf("%s: %d no ano, daora\n", produtos_da_feira[i], total_fi);
-				}
-				break;
+            case 1:
+                printf("\nTotais de cada mes:\n");
 
-			case 3:
-				printf("qual produto (1-5), mano? ");
-				scanf_s("%d", &qual_produto_fi);
-				printf("qual mes (1-12), fi? ");
-				scanf_s("%d", &qual_mes_fi);
-				printf("e a quantidade, fi? ");
-				scanf_s("%d", &qtd_comprada_fi);
+                for (j = 0; j < 12; j++)
+                {
+                    total = 0;
 
-				if (qual_produto_fi >= 1 && qual_produto_fi <= 5
-					&& qual_mes_fi >= 1 && qual_mes_fi <= 12)
-				{
-					gastos_da_casa[qual_produto_fi - 1][qual_mes_fi - 1] = qtd_comprada_fi;
-					printf("anotado, fechou!\n");
-				}
-				else
-				{
-					printf("produto ou mes invalido, animal!\n");
-				}
-				break;
+                    for (i = 0; i < 5; i++)
+                    {
+                        total = total + gastos[i][j];
+                    }
 
-			default:
-				printf("opcao invalida, escolhe direito fi!\n");
-		}
-	} while (opcao_do_fi != 0);
+                    printf("%s: %d no total.\n", meses[j], total);
+                }
+                break;
 
-	return 0;
+            case 2:
+                printf("\nTotais por produto:\n");
+
+                for (i = 0; i < 5; i++)
+                {
+                    total = 0;
+
+                    for (j = 0; j < 12; j++)
+                    {
+                        total = total + gastos[i][j];
+                    }
+
+                    printf("%s: %d no ano.\n", produtos[i], total);
+                }
+                break;
+
+            case 3:
+                printf("Qual produto (1-5)? ");
+                scanf_s("%d", &produto);
+
+                printf("Qual mes (1-12)? ");
+                scanf_s("%d", &mes);
+
+                printf("Qual a quantidade? ");
+                scanf_s("%d", &quantidade);
+
+                if (produto >= 1 && produto <= 5
+                    && mes >= 1 && mes <= 12)
+                {
+                    gastos[produto - 1][mes - 1] = quantidade;
+                    printf("Valor atualizado com sucesso!\n");
+                }
+                else
+                {
+                    printf("Produto ou mes invalido!\n");
+                }
+                break;
+
+            default:
+                printf("Opcao invalida! Tente novamente.\n");
+        }
+    } while (opcao != 0);
+
+    return 0;
 }
