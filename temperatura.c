@@ -1,9 +1,3 @@
-/*
- * Exercicio 7 - Temperatura
- * Le a temperatura media de cada mes do ano, calcula a media anual e
- * mostra os meses cuja temperatura ficou acima da media anual.
- * Versao "ta quente hein, fi".
- */
 #include <stdio.h>
 #include <locale.h>
 
